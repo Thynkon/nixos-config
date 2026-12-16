@@ -1,8 +1,8 @@
 {
   description = "My Home Manager Configuration";
   inputs = {
-    nixpkgs.url = "nixpkgs/nixpkgs-unstable";
-    nixpkgs-stable.url = "nixpkgs/nixos-26.05";
+    nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
+    nixpkgs-stable.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
 
     silentSDDM = {
       url = "github:uiriansan/SilentSDDM";
@@ -28,7 +28,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-mineral.url = "github:nix-community/nix-mineral/";
-
+    nix4vscode = {
+      url = "github:nix-community/nix4vscode";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -37,6 +44,7 @@
       silentSDDM,
       home-manager,
       fenix,
+      nix4vscode,
       ...
     }@inputs:
     let
@@ -44,7 +52,10 @@
       system = "x86_64-linux";
       pkgs = import nixpkgs {
         inherit system;
-        overlays = [ fenix.overlays.default ];
+        overlays = [
+          fenix.overlays.default
+          nix4vscode.overlays.default
+        ];
         config.allowUnfreePredicate = (
           pkg: builtins.elem (pkg.pname or (builtins.parseDrvName pkg.name).name) unfree
         );
@@ -78,7 +89,7 @@
           extraSpecialArgs = { inherit inputs; };
           modules = [
             ./home-manager/home.nix
-            inputs.zen-browser.homeModules.twilight-official
+            inputs.zen-browser.homeModules.twilight
           ];
         };
       };
