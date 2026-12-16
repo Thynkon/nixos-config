@@ -16,6 +16,7 @@
   };
   home = {
     packages = with pkgs; [
+      act
       kubectl
       kubernetes-helm-wrapped
       kustomize

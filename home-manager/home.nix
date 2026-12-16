@@ -35,6 +35,9 @@
     kitty = {
       enable = true;
       shellIntegration.enableFishIntegration = true;
+      extraConfig = ''
+        include ${config.home.homeDirectory}/dotfiles/.config/kitty/config
+      '';
     };
     lsd = {
       enable = true;
@@ -45,9 +48,9 @@
     };
   };
   home = {
-    # sessionVariables = {
-    # STARSHIP_CONFIG = "$HOME/.config/starship/config.toml";
-    # };
+    sessionVariables = {
+      VSCODE_EXTENSIONS = "${config.home.homeDirectory}/.vscode-oss/extensions";
+    };
     packages = with pkgs; [
       grc
       gnumake
@@ -63,6 +66,7 @@
         "rust-analyzer"
       ])
       chezmoi
+      inputs.rex.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
 
     username = "thynkon";

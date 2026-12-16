@@ -2,16 +2,33 @@
   lib,
   pkgs,
   inputs,
+  config,
   ...
 }:
 {
-  services = {
+  programs.neovim = {
+    enable = true;
+    defaultEditor = true;
+    sideloadInitLua = true;
+    extraPackages = with pkgs; [
+      ripgrep
+      fd
+      gcc
+      tree-sitter
+      nodejs
+    ];
   };
+  xdg.configFile."nvim" = {
+    recursive = true;
+    source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/nvim/";
+  };
+
+
   programs = {
     zed-editor = {
       enable = true;
       #package = inputs.zed.packages.${pkgs.stdenv.hostPlatform.system}.default;
-      package = inputs.nixpkgs-stable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.zed-editor;
+      #package = inputs.nixpkgs-stable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.zed-editor;
 
       # This populates the userSettings "auto_install_extensions"
       extensions = [
@@ -154,6 +171,37 @@
 
     vscodium = {
       enable = true;
+      mutableExtensionsDir = false;
+      profiles.default = {
+        extensions = pkgs.nix4vscode.forOpenVsx [
+          "jnoortheen.nix-ide"
+          "rust-lang.rust-analyzer"
+          "tamasfe.even-better-toml"
+          "ExpertLSP.expert"
+          "asvetliakov.vscode-neovim"
+          "enkia.tokyo-night"
+        ];
+        userSettings = {
+          "editor.fontSize" = 16;
+          "editor.renderWhitespace" = "all";
+          "editor.fontFamily" = "Lilex";
+          "editor.fontLigatures" = true;
+          "editor.lineHeight" = 1.618;
+          "update.mode" = "none";
+          "telemetry.telemetryLevel" = "off";
+          "nix.formatterPath" = "nixfmt";
+          "workbench.colorTheme" = "Tokyo Night";
+          "editor.formatOnSave" = true;
+          "editor.hover.enabled" = false;
+          "window.zoomLevel" = 1;
+          "extensions.experimental.affinity" = {
+            "asvetliakov.vscode-neovim" = 1;
+          };
+          # "vscode-neovim.neovimExecutablePaths.linux" = "/run/current-system/sw/bin/nvim";
+          "vscode-neovim.neovimExecutablePaths.linux" = "nvim";
+          "vscode-neovim.neovimInitVimPaths.linux" = "/home/thynkon/dotfiles/.config/nvim/init.lua";
+        };
+      };
     };
   };
   home = {

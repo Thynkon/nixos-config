@@ -116,10 +116,13 @@
       ledger-live-desktop
       libnotify # notify-send
       libsecret
+      logseq_2
       monero-gui
       networkmanagerapplet
       nwg-displays
       pavucontrol
+      playerctl
+      qimgv
       super-productivity
       thunar
       wezterm
@@ -177,4 +180,23 @@
     };
   };
 
+
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = let
+      qimgv = "qimgv.desktop";
+      thunar = "thunar.desktop";
+    in {
+      "image/png" = qimgv;
+      "image/jpeg" = qimgv;
+      "image/gif" = qimgv;
+      "image/webp" = qimgv;
+      "image/bmp" = qimgv;
+      "image/tiff" = qimgv;
+      "image/svg+xml" = qimgv;
+      "image/avif" = qimgv;
+      "image/heic" = qimgv;
+      "inode/directory" = thunar;
+    };
+  };
 }
