@@ -33,5 +33,6 @@
   nix-mineral = {
     enable = true;
     preset = [ "compatibility" ];
+    settings.etc.harden-bluetooth = false;
   };
 }

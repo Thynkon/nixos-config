@@ -13,6 +13,7 @@
     garamond-libre
     inter
     inter-nerdfont
+    lilex
     monaspace
     roboto
     source-sans-pro
