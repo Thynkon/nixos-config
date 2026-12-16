@@ -64,16 +64,21 @@
     home-manager
     kernel-hardening-checker
     killall
-    neovim
     nmap
     vim
     wget
     sbctl # secure-boot
+    localsend
   ];
-  environment.variables = {
-    EDITOR = "nvim";
-    VISUAL = "nvim";
+  programs.neovim = {
+    enable = true;
+    defaultEditor = true;
+    viAlias = true;
+    vimAlias = true;
   };
+
+  programs.localsend.enable = true;
+  programs.localsend.openFirewall = true;
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
