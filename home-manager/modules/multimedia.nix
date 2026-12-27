@@ -16,7 +16,7 @@
   };
   home = {
     packages = with pkgs; [
-      drawio
+      #drawio
       gimp
       imagemagick
       vlc

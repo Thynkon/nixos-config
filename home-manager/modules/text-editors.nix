@@ -11,13 +11,14 @@
     defaultEditor = true;
     sideloadInitLua = true;
     extraPackages = with pkgs; [
-      ripgrep
       fd
       gcc
-      tree-sitter
       nodejs
+      ripgrep
+      tree-sitter
     ];
   };
+
   xdg.configFile."nvim" = {
     recursive = true;
     source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/nvim/";
@@ -27,8 +28,6 @@
   programs = {
     zed-editor = {
       enable = true;
-      #package = inputs.zed.packages.${pkgs.stdenv.hostPlatform.system}.default;
-      #package = inputs.nixpkgs-stable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.zed-editor;
 
       # This populates the userSettings "auto_install_extensions"
       extensions = [
@@ -204,18 +203,24 @@
       };
     };
   };
+
   home = {
     sessionVariables = {
       EDITOR = "nvim";
       VISUAL = "nvim";
     };
+
+    sessionVariables = {
+      VSCODE_EXTENSIONS = "${config.home.homeDirectory}/.vscode-oss/extensions";
+    };
+
     packages = with pkgs; [
-      rubyPackages.erb-formatter
       luarocks
       markdown-toc
       nixfmt
       prettier
       rubocop
+      rubyPackages.erb-formatter
       sqlfluff
     ];
   };

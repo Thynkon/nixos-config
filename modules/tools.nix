@@ -7,7 +7,8 @@
 {
   environment.systemPackages = with pkgs; [
     caligula # usb bootable
-    lufus
+    chezmoi
+    #lufus
     usbutils
   ];
 

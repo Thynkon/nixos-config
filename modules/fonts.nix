@@ -15,6 +15,7 @@
     inter-nerdfont
     lilex
     monaspace
+    nerd-fonts.monaspace
     roboto
     source-sans-pro
   ];

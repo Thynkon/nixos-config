@@ -6,7 +6,8 @@
     packages = with pkgs; [
       p7zip
       unzip
-      xarchiver
+      #xarchiver
+      peazip
       zip
     ];
   };

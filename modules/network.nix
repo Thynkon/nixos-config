@@ -6,10 +6,6 @@
 }:
 
 {
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
   # Enable networking
   networking.networkmanager = {
     enable = true;
@@ -20,6 +16,7 @@
 
   networking.wireless.enable = true; # Enables wireless support via wpa_supplicant.
   services.resolved.enable = true;
+  networking.nameservers = [ "1.1.1.1#cloudflare-dns.com" ];
 
   # Open ports in the firewall.
   #networking.firewall.allowedTCPPorts = [ ];
@@ -40,5 +37,11 @@
   services.mullvad-vpn = {
     enable = true;
     gui.enable = true;
+  };
+
+
+  programs.localsend = {
+    enable = true;
+    openFirewall = true;
   };
 }

@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ lib, pkgs, inputs, ... }:
 {
   services = {
     nextcloud-client = {
@@ -29,17 +29,6 @@
     # };
 
   };
-  # programs.chromium = {
-  #   enable = true;
-  #   package = pkgs.brave;
-  #   extensions = [
-  #     #   { id = "cjpalhdlnbpafiamejdnhcphjbkeiagm"; } # ublock origin
-  #   ];
-  #   commandLineArgs = [
-  #     "--disable-features=WebRtcAllowInputVolumeAdjustment"
-  #   ];
-  # };
-
   programs.librewolf = {
     enable = true;
     # Enable WebGL, cookies and history
@@ -54,7 +43,7 @@
 
   home = {
     packages = with pkgs; [
-      ladybird
+      inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}.brave
     ];
   };
 

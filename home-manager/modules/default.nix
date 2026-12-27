@@ -19,6 +19,7 @@
     ./hacking.nix
     ./multimedia.nix
     ./network.nix
+    ./shell.nix
     ./text-editors.nix
     ./tools.nix
   ];

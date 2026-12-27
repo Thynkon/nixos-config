@@ -19,18 +19,26 @@
   };
   home = {
     packages = with pkgs; [
-      beam29Packages.elixir_1_20
-      beam29Packages.erlang
+      gcc
       gitui
+      gnumake
       hoppscotch
       inotify-tools
       nixd
       nodejs_26
       python313
       python313Packages.pip
-      ruby_4_0
       sqlite
+      statix
       temurin-bin
+      (pkgs.fenix.stable.withComponents [
+        "cargo"
+        "clippy"
+        "rust-src"
+        "rustc"
+        "rustfmt"
+        "rust-analyzer"
+      ])
     ];
   };
 }

@@ -30,8 +30,15 @@
     zellij = {
       enable = true;
     };
-
+    kitty = {
+      enable = true;
+      shellIntegration.enableFishIntegration = true;
+      extraConfig = ''
+        include ${config.home.homeDirectory}/dotfiles/.config/kitty/config
+      '';
+    };
   };
+  fonts.fontconfig.enable = true;
 
   wayland.windowManager.hyprland = {
     enable = true;
