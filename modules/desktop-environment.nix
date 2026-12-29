@@ -20,10 +20,10 @@
     enable = true;
     withUWSM = true; # recommended for most users
     xwayland.enable = true; # Xwayland can be disabled.
+    package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
+    portalPackage =
+      inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
   };
-  #  wayland.windowManager.hyprland.plugins = [
-  #pkgs.hyprlandPlugins.split-monitor-workspaces
-  #];
 
   programs.silentSDDM = {
     enable = true;

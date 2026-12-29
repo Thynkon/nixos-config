@@ -2,8 +2,19 @@
   lib,
   pkgs,
   config,
+  inputs,
   ...
 }:
+let
+  system = pkgs.stdenv.hostPlatform.system;
+
+  hyprtaskingPkg =
+    (inputs.hyprtasking.packages.${system}.hyprtasking or inputs.hyprtasking.packages.${system}.default)
+    .overrideAttrs
+      (old: {
+        buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.hyprlang ];
+      });
+in
 {
   services = {
     gnome-keyring = {
@@ -12,7 +23,6 @@
     hyprpolkitagent = {
       enable = true;
     };
-
     swaync = {
       enable = true;
     };
@@ -20,6 +30,7 @@
       enable = true;
     };
   };
+
   programs = {
     waybar = {
       enable = true;
@@ -36,26 +47,54 @@
       extraConfig = ''
         include ${config.home.homeDirectory}/dotfiles/.config/kitty/config
       '';
+      settings = {
+        shell = "${pkgs.fish}/bin/fish";
+      };
     };
   };
+
   fonts.fontconfig.enable = true;
 
   wayland.windowManager.hyprland = {
     enable = true;
     systemd.enable = true;
+    package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
+    portalPackage =
+      inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
+
     # the hyprland home-manager module adds its own config file into your configHome
     # usually you would write hyprland config into extraConfig or use the nix abstraction to define options.
     # Instead I use a separate config file/dir which I source inside the home-manager created config:
     extraConfig = ''
+      local hypr_dot = "${config.home.homeDirectory}/dotfiles/.config/hypr"
+      package.path = table.concat({
+        hypr_dot .. "/?.lua",
+        hypr_dot .. "/?/init.lua",
+        hypr_dot .. "/lua/?.lua",
+        hypr_dot .. "/lua/?/init.lua",
+        package.path,
+      }, ";")
+
+      dofile(hypr_dot .. "/hyprland.lua")
       require("monitors") -- nwg-displays
       require("config.hyprland")
     '';
+    plugins = [
+      inputs.hyprgrass.packages.${system}.default
+      #hyprtaskingPkg # currently broken, dont know why
+    ];
   };
+
+  home.file."dotfiles/.config/hypr/plugins/split-monitor-workspaces" = {
+    source = inputs.split-monitor-workspaces;
+    recursive = true;
+  };
+
   xdg.portal = {
     enable = true;
     extraPortals = with pkgs; [
       xdg-desktop-portal-gtk
-      xdg-desktop-portal-hyprland
+      #xdg-desktop-portal-hyprland
     ];
     config = {
       hyprland = {
@@ -81,9 +120,11 @@
       name = "Papirus-Dark";
     };
   };
+
   home.sessionVariables = {
     GTK_THEME = "Orchis-Dark";
   };
+
   dconf = {
     enable = true;
     settings = {
@@ -93,11 +134,13 @@
       };
     };
   };
+
   # my actual config dir for hyprland is linked via mkOutOfStoreSymlink from my dotfiles dir into the hyprland configHome:
   xdg.configFile."hypr/config" = {
     recursive = true;
     source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/hypr/";
   };
+
   home.pointerCursor = {
     enable = true;
     gtk.enable = true;
@@ -138,19 +181,14 @@
     ];
   };
 
-  programs.kitty.settings = {
-    shell = "${pkgs.fish}/bin/fish";
-  };
-
   services.flameshot = {
     enable = true;
     settings = {
       General = {
-
         # More settings may be found on the Flameshot Github
 
         # Save Path
-        #savePath = "/home/user/Screenshots";
+        # savePath = "/home/user/Screenshots";
         # Tray
         disabledTrayIcon = true;
         # Greeting message
@@ -187,23 +225,24 @@
     };
   };
 
-
   xdg.mimeApps = {
     enable = true;
-    defaultApplications = let
-      qimgv = "qimgv.desktop";
-      thunar = "thunar.desktop";
-    in {
-      "image/png" = qimgv;
-      "image/jpeg" = qimgv;
-      "image/gif" = qimgv;
-      "image/webp" = qimgv;
-      "image/bmp" = qimgv;
-      "image/tiff" = qimgv;
-      "image/svg+xml" = qimgv;
-      "image/avif" = qimgv;
-      "image/heic" = qimgv;
-      "inode/directory" = thunar;
-    };
+    defaultApplications =
+      let
+        qimgv = "qimgv.desktop";
+        thunar = "thunar.desktop";
+      in
+      {
+        "image/png" = qimgv;
+        "image/jpeg" = qimgv;
+        "image/gif" = qimgv;
+        "image/webp" = qimgv;
+        "image/bmp" = qimgv;
+        "image/tiff" = qimgv;
+        "image/svg+xml" = qimgv;
+        "image/avif" = qimgv;
+        "image/heic" = qimgv;
+        "inode/directory" = thunar;
+      };
   };
 }
