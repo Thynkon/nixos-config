@@ -10,15 +10,16 @@
   };
   home = {
     packages = with pkgs; [
-      #stirling-pdf
+      # zotero
       hayagriva
       libreoffice-stable
       pdfpc
       poppler-utils # pdftotext
+      stirling-pdf
       tectonic # latex
+      texlive.combined.scheme-full
       typst
       xournalpp
-      # zotero
     ];
   };
 }
